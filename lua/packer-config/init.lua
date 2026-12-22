@@ -79,11 +79,67 @@ require("lazy").setup({
         end,
     },
 
+    -- {
+    --   "carlos-algms/agentic.nvim",
+
+    --   --- @type agentic.PartialUserConfig
+    --   opts = {
+    --     -- Any ACP-compatible provider works. Built-in: "claude-agent-acp" | "gemini-acp" | "codex-acp" | "opencode-acp" | "cursor-acp" | "copilot-acp" | "auggie-acp" | "mistral-vibe-acp" | "cline-acp" | "goose-acp" | "kiro-acp" | "pi-acp"
+    --     provider = "claude-agent-acp", -- setting the name here is all you need to get started
+    --   },
+
+    --   -- these are just suggested keymaps; customize as desired
+    --   keys = {
+    --     {
+    --       "<C-\\>",
+    --       function() require("agentic").toggle() end,
+    --       mode = { "n", "v", "i" },
+    --       desc = "Toggle Agentic Chat"
+    --     },
+    --     {
+    --       "<C-'>",
+    --       function() require("agentic").add_selection_or_file_to_context() end,
+    --       mode = { "n", "v" },
+    --       desc = "Add file or selection to Agentic to Context"
+    --     },
+    --     {
+    --       "<C-,>",
+    --       function() require("agentic").new_session() end,
+    --       mode = { "n", "v", "i" },
+    --       desc = "New Agentic Session"
+    --     },
+    --     {
+    --       "<A-i>r", -- ai Restore
+    --       function()
+    --           require("agentic").restore_session()
+    --       end,
+    --       desc = "Agentic Restore session",
+    --       silent = true,
+    --       mode = { "n", "v", "i" },
+    --     },
+    --     {
+    --       "<leader>ad", -- ai Diagnostics
+    --       function()
+    --           require("agentic").add_current_line_diagnostics()
+    --       end,
+    --       desc = "Add current line diagnostic to Agentic",
+    --       mode = { "n" },
+    --     },
+    --     {
+    --       "<leader>aD", -- ai all Diagnostics
+    --       function()
+    --           require("agentic").add_buffer_diagnostics()
+    --       end,
+    --       desc = "Add all buffer diagnostics to Agentic",
+    --       mode = { "n" },
+    --     },
+    --   },
+    -- },
+
     -- Treesitter
     {
         "nvim-treesitter/nvim-treesitter",
         build = ":TSUpdate",
-        branch = "master",
         lazy = false,
         config = function()
             require("plugins.treesitter.config")
@@ -119,76 +175,20 @@ require("lazy").setup({
         end,
     },
 
-    -- -----------------------------------------------------------
-    -- Migrated Commented Plugins (Uncomment to enable)
-    -- -----------------------------------------------------------
-
-    -- {
-    --    "ellisonleao/gruvbox.nvim",
-    --    config = function()
-    --        -- vim.o.background = "light"
-    --        -- vim.cmd([[colorscheme gruvbox]])
-    --    end,
-    -- },
-
-    -- {
-    --    "maxmellon/vim-jsx-pretty",
-    --    ft = { "jsx", "tsx", "js", "ts" },
-    --    config = function()
-    --        print("vim-jsx-pretty loaded")
-    --    end,
-    -- },
-
-    -- { "evanleck/vim-svelte", ft = { "svelte" } },
-
-    -- {
-    --    "jackguo380/vim-lsp-cxx-highlight",
-    --    ft = { "c", "cpp" },
-    -- },
-
-    -- {
-    --    "rcarriga/nvim-dap-ui",
-    --    dependencies = { "mfussenegger/nvim-dap", "nvim-neotest/nvim-nio" },
-    --    config = function()
-    --        require("plugins.dap_ui.config")
-    --    end,
-    -- },
-
-    -- {
-    --    "theHamsta/nvim-dap-virtual-text",
-    --    dependencies = { "mfussenegger/nvim-dap" },
-    --    config = function()
-    --        require("nvim-dap-virtual-text").setup()
-    --    end,
-    -- },
-
-    -- {
-    --    "mfussenegger/nvim-jdtls",
-    --    dependencies = { "neovim/nvim-lspconfig", "mfussenegger/nvim-dap" },
-    --    ft = { "java" },
-    --    config = function()
-    --        require("plugins.jdtls.config")
-    --    end,
-    -- },
-
-    -- {
-    --    "nvim-lualine/lualine.nvim",
-    --    dependencies = { "nvim-tree/nvim-web-devicons" },
-    --    config = function()
-    --        require("lualine").setup()
-    --    end,
-    -- },
-
-    -- {
-    --    "iamcco/markdown-preview.nvim",
-    --    build = function() vim.fn["mkdp#util#install"]() end,
-    --    ft = { "markdown" },
-    -- },
-
-    -- {
-    --     "luk400/vim-jukit",
-    --     config = function()
-    --         require("plugins.jukit.config")
-    --     end,
-    -- },
+    -- managing lsp etc
+    {
+        "mason-org/mason.nvim",
+        opts = {}
+    },
+    {
+        "NakLast/antigravity-cli.nvim",
+        opts = {
+            command = "agy",
+            width_ratio = 0.85,
+            height_ratio = 0.85,
+        },
+        keys = {
+            { "<leader>ag", "<cmd>AntigravityToggle<cr>", desc = "Toggle Antigravity Agent" },
+        },
+    },
 })
